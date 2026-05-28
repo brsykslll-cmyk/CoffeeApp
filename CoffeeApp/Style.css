@@ -1,0 +1,182 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #faf8f5;
+    font-family: 'Poppins', sans-serif;
+    color: #3b2f2f;
+    min-height: 100vh;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: #ffffff;
+    border-bottom: 1px solid #eae1d8;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+nav .logo h1 { font-size: 24px; color: #8b5a2b; letter-spacing: 1px; font-weight: 700; }
+nav .logo p { font-size: 12px; color: #a09383; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+
+.nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+main {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* --- AÇILIR KAPANIR (ACCORDION) TASARIMI --- */
+.category-wrapper {
+    margin-bottom: 20px;
+    background: #ffffff;
+    border: 1px solid #eae1d8;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+    overflow: hidden;
+}
+
+.accordion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 30px;
+    cursor: pointer;
+    background: #ffffff;
+    transition: background 0.3s ease;
+}
+
+.accordion-header:hover { background: #fdfbf9; }
+.accordion-header h2 { font-size: 22px; color: #4a3b32; font-weight: 600; }
+.accordion-header .icon { font-size: 26px; font-weight: 300; transition: transform 0.3s; color: #8b5a2b; }
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    background: #faf8f5;
+}
+
+.accordion-content.active {
+    max-height: 5000px;
+    transition: max-height 0.6s ease-in;
+    border-top: 1px solid #eae1d8;
+}
+
+.menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 30px;
+    justify-content: center;
+}
+
+/* --- KART TASARIMLARI --- */
+.card {
+    width: 260px;
+    background: #ffffff;
+    border: 1px solid #eae1d8;
+    border-radius: 12px;
+    padding: 25px 20px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(139, 90, 43, 0.1);
+    border-color: #d1bfae;
+}
+
+.card h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #4a3b32;
+    line-height: 1.4;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 15px;
+    border-top: 1px dashed #eae1d8;
+}
+
+.card-footer span { color: #8b5a2b; font-size: 18px; font-weight: 700; }
+
+/* --- BUTONLAR --- */
+.cart-btn, .add-to-cart, .report-btn {
+    border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s; font-family: inherit; font-size: 14px;
+}
+.cart-btn { background: #8b5a2b; color: #ffffff; padding: 10px 20px; }
+.cart-btn:hover { background: #6b4320; transform: scale(1.05); }
+
+.report-btn { background: #fdfbf9; color: #8b5a2b; border: 1px solid #d1bfae; padding: 10px 20px; }
+.report-btn:hover { background: #eae1d8; }
+
+.add-to-cart { padding: 8px 16px; background: transparent; border: 2px solid #8b5a2b; color: #8b5a2b; }
+.add-to-cart:hover { background: #8b5a2b; color: #ffffff; }
+
+/* --- PENCERELER (MODAL) --- */
+.modal { display: none; position: fixed; z-index: 100; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.4); backdrop-filter: blur(4px); }
+.modal-content { background-color: #ffffff; margin: 5% auto; padding: 35px; border: none; border-radius: 16px; width: 90%; max-width: 500px; position: relative; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+.close-btn { position: absolute; right: 25px; top: 20px; color: #a09383; font-size: 32px; cursor: pointer; transition: 0.2s; font-weight: 300; }
+.close-btn:hover { color: #4a3b32; }
+.modal-content h2 { color: #4a3b32; margin-bottom: 10px; font-weight: 600; }
+
+/* --- SEPET İÇERİĞİ --- */
+.cart-items { margin: 20px 0; max-height: 250px; overflow-y: auto; padding-right: 10px; }
+.cart-item { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eae1d8; color: #4a3b32; font-weight: 500; }
+
+.discount-container { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eae1d8; }
+.discount-container label { color: #8b8076; font-size: 14px; }
+.discount-container input { width: 65px; padding: 8px; background: #faf8f5; border: 1px solid #d1bfae; color: #4a3b32; border-radius: 8px; text-align: center; font-weight: bold; font-family: inherit; }
+.discount-container input:focus { outline: none; border-color: #8b5a2b; }
+
+.cart-total { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; border-top: 2px solid #eae1d8; padding-top: 20px; }
+.cart-total h3 { color: #4a3b32; font-size: 20px; }
+.original-price { display: none; color: #a09383; font-size: 16px; margin-right: 8px; }
+
+/* --- ÖDEME VE NAKİT/KART ALANI --- */
+.payment-section { margin-top: 20px; padding-top: 20px; border-top: 1px solid #eae1d8; }
+.payment-section h4 { color: #4a3b32; margin-bottom: 10px; }
+.payment-options { display: flex; gap: 15px; margin-bottom: 15px; color: #4a3b32; font-size: 14px; }
+.payment-options label { cursor: pointer; display: flex; align-items: center; gap: 5px; }
+
+.split-area { background: #faf8f5; padding: 15px; border-radius: 8px; border: 1px solid #d1bfae; display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.split-area label { font-size: 14px; color: #8b8076; margin-right: 10px; }
+.split-area input { width: 80px; padding: 5px; border: 1px solid #d1bfae; border-radius: 4px; font-family: inherit; font-weight: bold; color: #4a3b32; }
+.split-area span { font-weight: bold; color: #8b5a2b; font-size: 16px; }
+
+.checkout-btn { background: #2e7d32; color: #ffffff; border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s; font-size: 16px; width: 100%; margin-top: 15px; }
+.checkout-btn:hover { background: #1b5e20; }
+
+/* --- GÜN SONU RAPORU ALANI --- */
+.report-content { max-width: 400px; }
+.report-date { color: #a09383; margin-bottom: 20px; font-size: 14px; text-align: center; }
+.report-stats { display: flex; flex-direction: column; gap: 15px; }
+.stat-box { background: #faf8f5; border: 1px solid #eae1d8; padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; }
+.stat-box h4 { color: #8b8076; font-weight: 500; }
+.stat-box p { color: #8b5a2b; font-size: 20px; font-weight: 700; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #faf8f5; }
+::-webkit-scrollbar-thumb { background: #d1bfae; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: #a09383; }

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Bright Co.</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav>
+    <div class="logo">
+        <h1>☕ COFFEE BRIGHT CO.</h1>
+        <p>Good Coffee • Good Mood • Good Day</p>
+    </div>
+    <div class="nav-buttons">
+        <button id="dailyReportBtn" class="report-btn">📊 Gün Sonu</button>
+        <button id="cartBtn" class="cart-btn">🛒 Sepet (<span id="cartCount">0</span>)</button>
+    </div>
+</nav>
+
+<main id="menu-main">
+</main>
+
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" id="closeCartBtn">&times;</span>
+        <h2>Sepetiniz</h2>
+        <div id="cartItems" class="cart-items">
+            <p class="empty-cart">Sepetiniz şu an boş.</p>
+        </div>
+
+        <div class="discount-container">
+            <label for="discountRate">Müşteri İndirimi (%):</label>
+            <input type="number" id="discountRate" min="0" max="100" value="0">
+        </div>
+
+        <div class="cart-total">
+            <h3>Toplam: <s id="originalPrice" class="original-price"></s> <span id="totalPrice">0</span>₺</h3>
+        </div>
+
+        <div class="payment-section">
+            <h4>Ödeme Yöntemi:</h4>
+            <div class="payment-options">
+                <label><input type="radio" name="paymentType" value="nakit" checked> Nakit</label>
+                <label><input type="radio" name="paymentType" value="kart"> Kredi Kartı</label>
+                <label><input type="radio" name="paymentType" value="parcali"> Parçalı</label>
+            </div>
+
+            <div id="splitPaymentArea" class="split-area" style="display: none;">
+                <div>
+                    <label>Nakit Alınan:</label>
+                    <input type="number" id="splitCashAmount" min="0" placeholder="0₺">
+                </div>
+                <div>
+                    <label>Karta Kalan:</label>
+                    <span id="splitCardAmount">0</span>₺
+                </div>
+            </div>
+        </div>
+
+        <button id="checkoutBtn" class="checkout-btn">Siparişi Tamamla</button>
+    </div>
+</div>
+
+<div id="reportModal" class="modal">
+    <div class="modal-content report-content">
+        <span class="close-btn" id="closeReportBtn">&times;</span>
+        <h2>📊 Gün Sonu Özeti</h2>
+        <p class="report-date">Tarih: <span id="reportDateTxt"></span></p>
+
+        <div class="report-stats">
+            <div class="stat-box">
+                <h4>Toplam Ciro</h4>
+                <p><span id="reportTotal">0</span>₺</p>
+            </div>
+            <div class="stat-box">
+                <h4>Nakit Kasa</h4>
+                <p><span id="reportCash">0</span>₺</p>
+            </div>
+            <div class="stat-box">
+                <h4>Kredi Kartı</h4>
+                <p><span id="reportCard">0</span>₺</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
